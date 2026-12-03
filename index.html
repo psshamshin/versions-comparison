@@ -7,118 +7,58 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE a new page of the existing Presale repository, same calm product UI
-   IDEA the repository's own page: header with region, white cards, blue accents
-   PICTURE the change register: key-change cards, components before/after, grouped list
-   COLOUR white, ink #1b1f2a, grey #7a808a, blue #2f6fec, pale blue chips #e7edfb, amber only for "check"
+/* VOICE a plain page of the existing Presale repository: pick a scenario, fill a short form, get a file
+   IDEA no results on the page; three scenario cards, then a form, then a file download
+   COLOUR white, ink #1b1f2a, grey #7a808a, blue #2f6fec, pale blue #e7edfb
    TYPE Noto Sans, Arial fallback
-   LAYOUT header, one centred column up to 1180px; stacks on phone */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161b);--ink:light-dark(#1b1f2a,#e9ebf0);--mute:light-dark(#7a808a,#9aa1ac);--line:light-dark(#eceef2,#262a31);--card:light-dark(#ffffff,#1b1e24);--soft:light-dark(#f6f7f9,#1f2329);--blue:light-dark(#2f6fec,#7aa4ff);--chip:light-dark(#e7edfb,#23304a);--warn:light-dark(#9a5a00,#e6a64a);--warnbg:light-dark(#fff5e3,#33291a)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+   LAYOUT header, one centred column up to 1040px; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161b);--ink:light-dark(#1b1f2a,#e9ebf0);--mute:light-dark(#7a808a,#9aa1ac);--line:light-dark(#eceef2,#262a31);--card:light-dark(#ffffff,#1b1e24);--soft:light-dark(#f6f7f9,#1f2329);--blue:light-dark(#2f6fec,#7aa4ff);--chip:light-dark(#e7edfb,#23304a);--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e8f6ee,#17301f)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans",Arial,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans",Arial,sans-serif}
 a{color:var(--blue);text-decoration:none}
 button,select,input{font:inherit;color:inherit}
 .hdr{display:flex;align-items:center;gap:16px;height:64px;padding:0 24px;border-bottom:1px solid var(--line)}
 .logo{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 200deg,#f6a23c,#e8505b,#7b4fd6,#3f7be8,#f6a23c);display:grid;place-items:center;flex:none}
 .logo::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--bg)}
-.hdr .lbl{color:var(--mute);margin-left:8px}
-.region{display:inline-flex;align-items:center;gap:8px;height:36px;background:var(--chip);border:0;border-radius:8px;padding:0 14px 0 12px;font-size:15px;line-height:1;cursor:pointer}
-.region svg{width:12px;height:12px;flex:none}
 .hdr .ask{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--blue)}
 .hdr .ask i{width:20px;height:20px;border:2px solid var(--blue);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600}
-main{max-width:1180px;margin:0 auto;padding:28px max(16px,3vw) 56px}
+main{max-width:1040px;margin:0 auto;padding:28px max(16px,3vw) 56px}
 h1{font-size:30px;font-weight:500;line-height:1.2;margin:0 0 10px;text-wrap:balance}
-.desc{color:var(--mute);margin:0 0 22px;max-width:80ch}
+.desc{color:var(--mute);margin:0 0 24px;max-width:72ch}
 .card{background:var(--card);border-radius:14px;box-shadow:0 1px 2px rgba(20,24,40,.05),0 0 0 1px var(--line)}
-.query{padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end}
-.f label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
-.f select{height:38px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;font-size:14.5px}
+.scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border-radius:14px;background:var(--card);box-shadow:0 1px 2px rgba(20,24,40,.05),0 0 0 1px var(--line);transition:box-shadow .15s}
+.sc:hover,.sc:focus-visible{box-shadow:0 4px 14px rgba(20,24,40,.08),0 0 0 1px var(--blue)}
+.sc .ic{width:40px;height:40px;border-radius:10px;background:var(--chip);color:var(--blue);display:grid;place-items:center}
+.sc .ic svg{width:22px;height:22px}
+.sc b{font-size:17px;font-weight:600}
+.sc span{color:var(--mute);font-size:14px}
+.sc em{font-style:normal;color:var(--blue);font-size:14px;font-weight:500;margin-top:auto;padding-top:6px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-size:14px;margin:0 0 14px;cursor:pointer;background:none;border:0;padding:0}
+.form{padding:24px;display:grid;gap:20px;max-width:720px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f label,.f .lb{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.f select,.f input{width:100%;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;font-size:14.5px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{border:0;background:var(--soft);border-radius:8px;padding:0 12px;height:38px;cursor:pointer;font-size:14px;white-space:nowrap}
 .chips button[aria-pressed=true]{background:var(--chip);color:var(--blue);font-weight:500}
-.btn{height:40px;border-radius:8px;border:0;background:var(--blue);color:#fff;padding:0 18px;cursor:pointer;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
+.btn{height:42px;border-radius:8px;border:0;background:var(--blue);color:#fff;padding:0 20px;cursor:pointer;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;justify-self:start}
+.btn[disabled]{opacity:.55;cursor:default}
 .btn.out{background:var(--bg);color:var(--blue);box-shadow:inset 0 0 0 1px var(--line)}
-.btn.sm{height:32px;padding:0 12px;font-size:13.5px}
-.query .go{margin-left:auto}
-.docbtn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:8px;background:var(--chip);color:var(--blue);font-size:13px;font-weight:500;white-space:nowrap;justify-self:start}
-.docbtn svg{width:13px;height:13px;flex:none}
-.docbtn:hover{filter:brightness(.97)}
-.rh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:start;margin:30px 0 0}
-h2{font-size:22px;font-weight:500;margin:0}
-.meta{color:var(--mute);font-size:13.5px;margin-top:4px}
-.callout{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0 0;padding:12px 16px;border-radius:12px;background:var(--warnbg);color:var(--ink);font-size:14.5px}
-.callout b{color:var(--warn);font-weight:600}
-.callout .sp{flex:1}
-.callout button{border:0;background:none;color:var(--blue);cursor:pointer;font-weight:500;padding:0}
-h3{font-size:24px;font-weight:500;line-height:1.25;margin:40px 0 16px}
-h3 small{font-size:13.5px;color:var(--mute);font-weight:400;margin-left:8px}
-.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.kc{padding:18px 20px;display:flex;flex-direction:column;gap:8px;min-height:160px}
-.kc .t{font-size:17px;font-weight:500;line-height:1.35}
-.kc .v{color:var(--mute)}
-.kc .b{font-size:14px}
-.kcat+.kcat{margin-top:22px}
-.kcat h4{font-size:16px;font-weight:500;margin:0 0 10px;display:flex;align-items:center;gap:8px}
-.kcat h4 span{font-size:13px;color:var(--mute);font-weight:400}
-.kc .chk{margin-left:0;align-self:flex-start}
-.kc .ft{margin-top:auto;padding-top:6px}
-.comp{padding:6px 20px}
-table{border-collapse:collapse;width:100%}
-th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:middle}
-tr:last-child td{border-bottom:0}
-th{color:var(--mute);font-weight:400;font-size:13px}
-td.was{color:var(--mute)}
-.scroll{overflow-x:auto}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
-.bar input,.bar select{height:38px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;font-size:14px}
-.bar input{width:280px;max-width:100%}
-.bar .sp{flex:1}
-.bar .lnk{border:0;background:none;color:var(--blue);cursor:pointer;font-size:14px}
-.list{padding:0 20px}
-details.grp+details.grp{border-top:1px solid var(--line)}
-details.grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 0;font-weight:500}
-details.grp>summary::-webkit-details-marker{display:none}
-details.grp>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s;margin:0 4px 0 2px}
-details.grp[open]>summary::before{transform:rotate(45deg)}
-summary .cnt{color:var(--mute);font-weight:400;font-size:13.5px}
-.row{display:grid;grid-template-columns:14px minmax(0,1fr) 150px;gap:12px;align-items:center;padding:10px 0 10px 22px;border-top:1px dashed var(--line);cursor:pointer}
-.row:hover{background:var(--soft)}
-.sig{width:10px;height:10px;border-radius:50%;border:2px solid var(--blue)}
-.sig.key{background:var(--blue)}
-.sig.imp{background:linear-gradient(90deg,var(--blue) 50%,transparent 50%)}
-.tag{font-size:12.5px;background:var(--soft);border-radius:6px;padding:2px 8px;justify-self:start;white-space:nowrap}
-.chk{font-size:12px;color:var(--warn);background:var(--warnbg);border-radius:6px;padding:1px 7px;margin-left:8px;white-space:nowrap}
-.det{grid-column:2/-1;display:none;font-size:14px;padding:4px 0 2px}
-.row.open .det{display:block}
-.det dl{display:grid;grid-template-columns:160px minmax(0,1fr);gap:4px 12px;margin:0}
-.det dt{color:var(--mute)}
-.det dd{margin:0}
-.det .acts{display:flex;gap:8px;margin-top:10px}
-.ai{font-size:11px;color:var(--mute);background:var(--soft);border-radius:4px;padding:0 5px;margin-left:6px}
-.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin:12px 0 0}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.empty{padding:16px 0;color:var(--mute)}
-.fix .row{cursor:default;grid-template-columns:minmax(0,1fr) 150px;padding-left:22px}
-.fix .row:hover{background:none}
-.fix .c{font-weight:500}
-.upd{background:var(--soft);box-shadow:none}
-.upd .row{cursor:default;padding-left:0;grid-template-columns:minmax(0,1fr) 150px}
-.upd .row:first-child{border-top:0}
-.upd .row:hover{background:none}
-.upd .d{color:var(--mute);font-size:13.5px}
-.note{font-size:12.5px;color:var(--mute);margin-top:26px}
-.doc{max-width:760px;padding:34px 42px;margin-top:18px}
-.doc h4{font-size:19px;font-weight:500;margin:0 0 4px}
-.doc h5{font-size:15px;font-weight:600;margin:20px 0 6px}
-.doc ol,.doc ul{padding-left:20px;margin:6px 0}
-.doc li{margin:4px 0}
-.doc .m{font-size:13px;color:var(--mute)}
+.prog{display:none;gap:8px}
+.prog .bar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
+.prog small{color:var(--mute);font-size:13px}
+.done{display:none;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;border-radius:10px;background:var(--okbg)}
+.done .ck{width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none}
+.done .ck svg{width:16px;height:16px}
+.done div{flex:1}
+.done b{display:block;font-weight:500}
+.done small{color:var(--mute);font-size:13px}
 [hidden]{display:none!important}
-@media(max-width:1000px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.rh{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.keys{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:14px minmax(0,1fr)}.row .docbtn{grid-column:2}.upd .row{grid-template-columns:minmax(0,1fr)}.upd .row .docbtn{grid-column:1}.det dl{grid-template-columns:minmax(0,1fr)}.doc{padding:20px 18px}.query .go{margin-left:0}.hdr .ask span,.hdr .lbl{display:none}}
+@media(max-width:760px){.scen,.row2{grid-template-columns:minmax(0,1fr)}.hdr .ask span{display:none}}
 </style>
 </head>
 <body>
@@ -127,205 +67,77 @@ summary .cnt{color:var(--mute);font-weight:400;font-size:13.5px}
   <a class="ask" href="#"><i>?</i><span>Задать вопрос</span></a>
 </header>
 <main>
-  <h1>Сравнение версий продуктов для региона <span id="regtitle">СНГ (Ru)</span></h1>
-  <p class="desc">Изменения между версиями продукта для предложения заказчику по обновлению. Язык реестра соответствует региону.</p>
-
-  <form class="card query" onsubmit="return false">
-    <div class="f"><label for="prod">Продукт</label><select id="prod"><option>LUNA PLATFORM 5</option></select></div>
-    <div class="f"><label for="from">Версия «с»</label><select id="from"><option>5.5.0</option></select></div>
-    <div class="f"><label for="to">Версия «до»</label><select id="to"><option>5.159.0</option></select></div>
-    <div class="f"><label>Изменения</label><div class="chips"><button type="button" aria-pressed="true">Масштабные</button><button type="button" aria-pressed="false">Только UI</button><button type="button" aria-pressed="false">С исправлениями</button><button type="button" aria-pressed="false">Всё</button></div></div>
-    <button class="btn go" type="button">Собрать</button>
-  </form>
-
-  <div class="rh">
-    <div>
-      <h2>LUNA PLATFORM 5.5.0 → 5.159.0</h2>
-      <div class="meta">около 100 релизов · <span id="cnt"></span> · собрано 27.11.2026</div>
+  <section id="home">
+    <h1>Сравнение версий продуктов для региона СНГ (Ru)</h1>
+    <p class="desc">Выберите, что нужно собрать. Сервис сформирует Отчет по Ченжлогам из документации продукта и скачает его файлом.</p>
+    <div class="scen">
+      <button class="sc" type="button" data-s="two">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M17 4v16M7 12h10M13 8l4 4-4 4"/></svg></span>
+        <b>Сравнение двух версий</b>
+        <span>Изменения между двумя версиями продукта, например установленной у заказчика и актуальной.</span>
+        <em>Выбрать →</em>
+      </button>
+      <button class="sc" type="button" data-s="period">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+        <b>Изменения за период</b>
+        <span>Изменения во всех версиях, выпущенных за квартал, полугодие или другой период.</span>
+        <em>Выбрать →</em>
+      </button>
+      <button class="sc" type="button" data-s="one">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+        <b>Изменения в версии</b>
+        <span>Все изменения одной версии продукта.</span>
+        <em>Выбрать →</em>
+      </button>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn out" type="button" id="prev">Предпросмотр выгрузки</button><button class="btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Выгрузить</button></div>
-  </div>
+  </section>
 
-  <div id="view-reg">
-    <div class="callout" id="callout"></div>
-
-    <h3>Ключевые изменения</h3>
-    <div id="keys"></div>
-
-    <h3>Компоненты: было / стало</h3>
-    <div class="card comp scroll"><table id="comp"><colgroup><col style="width:32%"><col style="width:22%"><col style="width:26%"><col></colgroup><thead><tr><th>Компонент</th><th>5.5.0</th><th>5.159.0</th><th></th></tr></thead><tbody></tbody></table></div>
-
-    <h3>Все изменения по областям <small id="shown"></small></h3>
-    <div class="bar">
-      <input id="search" type="search" placeholder="Поиск по изменениям" aria-label="Поиск по изменениям">
-      <select id="fsig" aria-label="Значимость"><option value="">Любая значимость</option><option value="key">Ключевое</option><option value="imp">Важное</option><option value="oth">Прочее</option><option value="chk">Требует проверки</option></select>
-      <span class="sp"></span>
-      <button class="lnk" type="button" id="expand">Развернуть все</button>
-      <button class="lnk" type="button" id="collapse">Свернуть все</button>
-    </div>
-    <div class="card list" id="groups"></div>
-    <div class="legend"><span><i class="sig key"></i>ключевое</span><span><i class="sig imp"></i>важное</span><span><i class="sig"></i>прочее</span><span>клик по строке раскрывает подробности</span></div>
-
-    <h3>Исправленные ошибки <small id="fixcnt"></small></h3>
-    <div class="card list" id="fixes"></div>
-
-    <h3>Что учесть при обновлении <small>для внутреннего использования, в выгрузку не попадает</small></h3>
-    <div class="card list upd" id="upd"></div>
-  </div>
-
-  <div id="view-exp" hidden>
-    <p style="margin:22px 0 0"><button class="btn out sm" type="button" id="back">← К реестру</button></p>
-    <div class="card doc" id="doc"></div>
-  </div>
-
-  <p class="note">Макет. Изменения взяты из ручного сравнения LP 5.5.0 → 5.159.0 (07.2026), значимость и группировка приведены для примера.</p>
+  <section id="form" hidden>
+    <button class="back" type="button" id="back">← Все сценарии</button>
+    <h1 id="ftitle"></h1>
+    <p class="desc" id="fdesc"></p>
+    <form class="card form" onsubmit="return false">
+      <div class="f"><label for="prod">Продукт</label><select id="prod"><option>LUNA PLATFORM 5</option></select></div>
+      <div class="row2" data-for="two"><div class="f"><label for="v1">Версия «с»</label><select id="v1"><option>5.5.0</option><option>5.100.0</option></select></div><div class="f"><label for="v2">Версия «до»</label><select id="v2"><option>5.159.0</option></select></div></div>
+      <div class="row2" data-for="period"><div class="f"><label for="d1">Начало периода</label><input id="d1" type="date" value="2026-07-01"></div><div class="f"><label for="d2">Конец периода</label><input id="d2" type="date" value="2026-12-01"></div></div>
+      <div class="f" data-for="one"><label for="v0">Версия</label><select id="v0"><option>5.159.0</option><option>5.158.0</option></select></div>
+      <div class="f"><span class="lb">Набор изменений</span><div class="chips" id="set"><button type="button" aria-pressed="true">Масштабные</button><button type="button" aria-pressed="false">Только UI</button><button type="button" aria-pressed="false">С исправлениями</button><button type="button" aria-pressed="false">Всё</button></div><div class="hint" id="sethint"></div></div>
+      <div class="f"><span class="lb">Формат файла</span><div class="chips" id="fmt"><button type="button" aria-pressed="true">docx</button><button type="button" aria-pressed="false">xlsx</button></div></div>
+      <button class="btn" type="button" id="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Сформировать Отчет</button>
+      <div class="prog" id="prog"><div class="bar"><i id="bar"></i></div><small id="ptxt"></small></div>
+      <div class="done" id="done">
+        <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span>
+        <div><b id="fname"></b><small id="dmeta"></small></div>
+        <button class="btn out" type="button" id="again">Скачать снова</button>
+      </div>
+    </form>
+  </section>
 </main>
-
 <script>
-{
-const D='https://docs.visionlabs.ru/luna/v.5.159.0/';
-const A=D+'lp-distribution/administrator-manual/';
-const types=['Новое','Улучшение','Компонент','Интерфейс','API','Требования'];
-const areas=['Алгоритмы и нейросети','Liveness и антиспуфинг','Оценки и проверки изображений','Сервисы и модули','Видео и потоки','Веб-интерфейс','Мониторинг и управление','Безопасность','Производительность','Задачи и данные'];
-const items=[
- {a:0,t:'Обновлена нейросеть распознавания лиц',ty:'Компонент',s:'key',was:'56',now:'69',d:'Выше точность, особенно для лиц в масках, с перекрытиями и при плохом освещении.',b:'Меньше ошибок распознавания на сложных изображениях.',m:'NIST FRVT 1:1, VISA-BORDER, FNMR: 0,0057 → 0,0014 (сеть 69 в NIST не подавалась, сравнение с поколением 56)',src:A+'additional-information/#neural-networks',r:'CMP-01'},
- {a:0,t:'Обновлено ядро SDK',ty:'Компонент',s:'imp',was:'5.2.0',now:'5.36.1',d:'Обновлены основные нейросети и производительность ядра.',b:'Более быстрая и точная обработка на том же оборудовании.',src:A+'additional-information/#neural-networks',r:'CMP-01'},
- {a:1,t:'Liveness заменен на OneShotLiveness',ty:'Компонент',s:'key',was:'Liveness v2',now:'OneShotLiveness v14',d:'Проверка по одному кадру, без действий пользователя.',b:'Проще пользовательский сценарий, защита от фото, видео и масок.',m:'iBeta, ISO 30107-3 Level 1–3; 0,5% / 5% ошибок при пороге 0,5 (тесты VisionLabs)',src:A+'estimated-data/#liveness',r:'CMP-01'},
- {a:1,t:'Добавлен детектор Deepfake',ty:'Новое',s:'key',was:'нет',now:'DeepFake v11',d:'Обнаруживает подмену лица на фото и определяет тип дипфейка.',b:'Защита онбординга и KYC от дипфейков.',m:'общая точность 99% (тесты VisionLabs)',src:A+'estimated-data/#deepfake',r:'CMP-01'},
- {a:2,t:'Проверка фото на модификацию',ty:'Новое',s:'imp',d:'Находит рамки, водяные знаки, наложенные изображения, фигуры и текст.',b:'Отсеивает отредактированные снимки до распознавания.',src:A+'estimated-data/?h=modification#image-modification',r:'OTH-01'},
- {a:2,t:'Проверка на нарисованное лицо',ty:'Новое',s:'imp',d:'Определяет, фотографичное лицо на изображении или нарисованное.',b:'Защита от подмены рисунком.',src:A+'estimated-data/#photorealistic-face',r:'OTH-01'},
- {a:2,t:'Проверка на соответствие ISO/IEC 19794-5, ICAO и Приказу Минцифры № 453',ty:'Новое',s:'key',d:'Комплексная проверка изображений и видео, включая Liveness и Deepfake.',b:'Готовая проверка фото для документов и госуслуг.',src:D+'lp-distribution/user-interface-manual/150_ISO/#_1',r:'OTH-01'},
- {a:2,t:'Новые оценки изображения',ty:'Новое',s:'oth',d:'Статус глаз, фон, качество, выражение лица, головной убор, медицинская маска, положение головы и плеч.',b:'Тонкая настройка требований к фото.',src:A+'estimated-data/#estimated-data',r:'OTH-01'},
- {a:3,t:'Сервис Lambda для пользовательских модулей',ty:'Новое',s:'imp',d:'Свой обработчик на Python подключается без развертывания дополнительных контейнеров.',b:'Быстрее внедрять доработки под заказчика.',src:A+'services-description/#lambda-service',r:'OTH-01'},
- {a:3,t:'Модуль LUNA Vector Search (Qdrant)',ty:'Новое',s:'key',d:'Векторные коллекции и быстрый поиск по событиям на базе Qdrant.',b:'Поиск по большим базам без нагрузки на основное хранилище.',src:D+'lvsm-distribution/readme/',r:'OTH-01'},
- {a:3,t:'Модуль LUNA Vinder',ty:'Новое',s:'oth',d:'Сопоставление по событиям через специализированные копии данных.',b:'Быстрее сравнение событий.',src:D+'lvm-distribution/readme/',r:'OTH-01'},
- {a:4,t:'Поддержка кодека H.266/VVC на CPU',ty:'Новое',s:'oth',d:'Декодирование видео, сжатого стандартом H.266.',b:'Работа с видео с более высоким сжатием.',src:D+'lp-distribution/release-notes/v51340/#v51340',r:'OTH-01',v:'5.134.0'},
- {a:4,t:'Фоновая обработка видео',ty:'Новое',s:'imp',d:'Задачи на видео выполняются в порядке очереди.',b:'Можно отдать на обработку много видео сразу.',src:A+'additional-information/#processing-video-in-background',r:'OTH-01'},
- {a:4,t:'Разделяемые потоки',ty:'Новое',s:'imp',d:'Аналитики одного потока обрабатываются несколькими агентами одновременно.',b:'Масштабирование видеоаналитики без лишних лицензий.',src:A+'additional-information/#splittable-streams',r:'OTH-01'},
- {a:4,t:'Декодирование видео на GPU',ty:'Новое',s:'oth',d:'Включается в запросе на видеоаналитику.',b:'Ниже нагрузка на CPU.',src:D+'lp-distribution/installation/installation-manual/services-launch/#run-video-agent-utilizing-gpu',r:'OTH-01'},
- {a:4,t:'Автоопределение ориентации видео',ty:'Улучшение',s:'oth',d:'Поддерживаются и отрицательные углы (−90, −180, −270).',b:'Меньше ручной настройки камер.',src:A+'additional-information/#auto-orientation-of-rotated-image',r:'OTH-01'},
- {a:4,t:'Форматы WebP, AVIF, HEIC и GIF',ty:'Улучшение',s:'oth',d:'Для анимированных изображений берется первый кадр.',b:'Меньше конвертаций на стороне заказчика.',src:D+'lp-distribution/administrator-manual/general-concepts/#image-format-requirements',r:'OTH-01'},
- {a:5,t:'Обновлен веб-интерфейс',ty:'Интерфейс',s:'imp',d:'Сохранение лиц из событий в списки, переход к деталям лица, задачи из связанных разделов.',b:'Операторы делают типовые действия быстрее.',src:D+'lp-distribution/user-interface-manual/030_Overview/',r:'UI-01'},
- {a:5,t:'Веб-интерфейс сервиса API, обновлен UI Admin',ty:'Интерфейс',s:'imp',d:'Работа с API и администрирование через браузер.',b:'Проще настройка и проверка интеграции.',src:D+'lp-distribution/user-interface-manual/030_Overview/',r:'UI-01'},
- {a:6,t:'Уведомления в Telegram через Callback',ty:'Новое',s:'oth',d:'Уведомления о статусе задач и совпадениях атрибутов.',b:'Оперативная реакция на события.',src:A+'services-description/#send-notification-about-task-and-subtask-status-changes',r:'OTH-01'},
- {a:6,t:'Проверка работоспособности (health check)',ty:'Новое',s:'oth',d:'Проверка связи с зависимыми сервисами и базами данных.',b:'Сбои выявляются раньше.',src:A+'additional-information/#healthcheck',r:'OTH-01'},
- {a:6,t:'Метрики Prometheus, ClickHouse, дашборды Grafana',ty:'Новое',s:'oth',d:'Мониторинг всех сервисов и визуализация логов.',b:'Готовый мониторинг без доработок.',src:A+'additional-information/#export-metrics-in-prometheus-format',r:'OTH-01'},
- {a:7,t:'Ролевая модель и токены доступа',ty:'Новое',s:'key',d:'Учетные записи с зоной видимости данных и разграничением прав.',b:'Соответствие требованиям ИБ заказчика.',src:A+'accounts-tokens-and-authorization-types/#accounts-tokens-and-authorization-types',r:'OTH-01'},
- {a:7,t:'Шифрование биометрических шаблонов',ty:'Новое',s:'imp',d:'Ключ задается в настройках или берется из HashiCorp Vault.',b:'Защита шаблонов от кражи.',src:A+'additional-information/#descriptor-encryption',r:'OTH-01'},
- {a:8,t:'Ускорено сравнение по большому списку',ty:'Улучшение',s:'imp',d:'Сравнение по списку более 100 000 лиц под высокой нагрузкой.',b:'Выше пропускная способность на том же оборудовании.',m:'до 2 раз (по данным ручного сравнения)',src:D+'lp-distribution/installation/installation-manual/additional-information/#system-scaling',r:'OTH-01'},
- {a:8,t:'Снижено потребление ресурсов сервисом Handlers',ty:'Улучшение',s:'oth',d:'Обновлен механизм эстимаций.',b:'Больше экземпляров на том же оборудовании.',src:A+'services-description/#remote-sdk-service',r:'OTH-01'},
- {a:9,t:'Пакетная обработка изображений',ty:'Новое',s:'oth',d:'ZIP-архив по URL или из Image Store, в том числе защищенный паролем.',b:'Массовая загрузка баз.',src:D+'lp-distribution/user-interface-manual/140_Tasks/#creating-a-batch-import-task',r:'OTH-01'},
- {a:9,t:'Расписание задач',ty:'Новое',s:'oth',d:'Пакетная обработка, экспорт, перекрестное сравнение, повторное извлечение шаблонов.',b:'Регулярные операции без ручного запуска.',src:A+'services-description/#running-scheduled-tasks',r:'OTH-01'},
-];
-const comps=[
- ['Нейросеть распознавания','56','69',A+'additional-information/#neural-networks'],
- ['SDK','5.2.0','5.36.1',null],
- ['Liveness','Liveness v2','OneShotLiveness v14',A+'estimated-data/#liveness'],
- ['Deepfake','нет','DeepFake v11',A+'estimated-data/#deepfake'],
- ['Python в контейнерах','подтвердить','3.14',D+'lp-distribution/system-requirements/third-party-applications-requirements/'],
- ['PostgreSQL','подтвердить','16-3.5',D+'lp-distribution/system-requirements/third-party-applications-requirements/'],
- ['Redis','подтвердить','8.6',D+'lp-distribution/system-requirements/third-party-applications-requirements/'],
-];
-const rp=[
- {t:'Повторно извлечь биометрические шаблоны новой нейросетью',d:'Сеть меняется с 56 на 69, шаблоны старой сети несовместимы. Есть задача по расписанию для повторного извлечения.',src:A+'services-description/#running-scheduled-tasks',ty:'Несовместимое'},
- {t:'Проверить окружение под новые версии стороннего ПО',d:'Python 3.14 в контейнерах, PostgreSQL 16-3.5, Redis 8.6, InfluxDB 2.9.1.',src:D+'lp-distribution/system-requirements/third-party-applications-requirements/',ty:'Требования'},
- {t:'Миграция баз данных утилитой Storages',d:'Утилита готовит окружение, выполняет миграцию и откат БД при обновлении.',src:D+'lp-distribution/installation/storages-utility-manual/introduction/',ty:'Требования'},
-];
-const chk=[
- {t:'Скорость сравнения выросла до 5%',why:'Цифры нет в источнике, только в ручной презентации. Нужно подтверждение.'},
- {t:'Сервис Lambda: отнести к «Ключевым»?',why:'ИИ оценил значимость с низкой достоверностью (правило OTH-01).'},
-];
-
-const sigName={key:'ключевое',imp:'важное',oth:'прочее'};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ICON='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h4v4M13 3L7.5 8.5M12 9.5V13H3V4h3.5"/></svg>';
-const docBtn=(u,t)=>'<a class="docbtn" href="'+esc(u)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+esc(t||'Смотреть в документации')+ICON+'</a>';
-
-const flag=(start,why)=>{const i=items.find(x=>x.t.startsWith(start));if(i)i.chk=why};
-flag('Ускорено сравнение','Цифра «до 2 раз» есть только в ручной презентации, в документации не найдена.');
-flag('Сервис Lambda','Значимость определена ИИ с низкой достоверностью.');
-const kcats=[
- ['Новые возможности',['Добавлен детектор Deepfake','Проверка на соответствие ISO','Модуль LUNA Vector Search']],
- ['Точность распознавания',['Обновлена нейросеть распознавания','Liveness заменен на OneShotLiveness']],
- ['Безопасность',['Ролевая модель и токены','Шифрование биометрических']],
- ['Интерфейс',['Обновлен веб-интерфейс','Веб-интерфейс сервиса API']],
- ['Производительность',['Ускорено сравнение','Разделяемые потоки']],
-];
-items.forEach(i=>{if(i.s==='key')i.s='imp'});
-kcats.forEach(([c,ts])=>ts.forEach(p=>{const i=items.find(x=>x.t.startsWith(p));if(i){i.s='key';i.kc=c}}));
-const toCheck=items.filter(i=>i.chk);
-document.getElementById('cnt').textContent=items.length+' изменений';
-
-const callout=document.getElementById('callout');
-callout.innerHTML='<b>Проверьте '+toCheck.length+' изменения</b><span>перед отправкой заказчику</span><span class="sp"></span><button type="button" id="showchk">Показать</button>';
-
-const card=i=>'<div class="card kc">'+(i.chk?'<span class="chk">проверить</span>':'')+'<div class="t">'+esc(i.t)+'</div>'+(i.was?'<div class="v">'+esc(i.was)+' → '+esc(i.now)+'</div>':'')+'<div class="b">'+esc(i.b)+'</div><div class="ft">'+docBtn(i.src)+'</div></div>';
-document.getElementById('keys').innerHTML=kcats.map(([c])=>{const l=items.filter(i=>i.kc===c);return l.length?'<div class="kcat"><h4>'+esc(c)+' <span>'+l.length+'</span></h4><div class="keys">'+l.map(card).join('')+'</div></div>':''}).join('');
-document.querySelector('#comp tbody').innerHTML=comps.map(c=>'<tr><td>'+esc(c[0])+'</td><td class="was">'+esc(c[1])+'</td><td>'+esc(c[2])+'</td><td>'+(c[3]?docBtn(c[3],'В документации'):'<span class="was" style="font-size:13px">из release notes</span>')+'</td></tr>').join('');
-
-const groups=document.getElementById('groups'),search=document.getElementById('search'),fsig=document.getElementById('fsig');
-function drawGroups(keep){
-  const q=search.value.trim().toLowerCase(),sg=fsig.value;
-  const open=new Set([...groups.querySelectorAll('details[open]')].map(d=>d.dataset.a));
-  let shown=0;
-  const html=areas.map((name,ai)=>{
-    const l=items.filter(i=>i.a===ai&&(!sg||(sg==='chk'?i.chk:i.s===sg))&&(!q||(i.t+' '+i.d+' '+i.b).toLowerCase().includes(q)));
-    if(!l.length)return '';
-    shown+=l.length;
-    const op=(q||sg)||(keep&&open.has(String(ai)))||(!keep&&ai<2);
-    return '<details class="grp" data-a="'+ai+'"'+(op?' open':'')+'><summary>'+esc(name)+' <span class="cnt">'+l.length+'</span></summary>'+
-      l.map(i=>'<div class="row'+(sg==='chk'?' open':'')+'" tabindex="0"><i class="sig '+i.s+'" title="'+sigName[i.s]+'"></i><div>'+esc(i.t)+(i.was?' <span style="color:var(--mute)">· '+esc(i.was)+' → '+esc(i.now)+'</span>':'')+(i.chk?'<span class="chk">проверить</span>':'')+'</div>'+docBtn(i.src,'В документации')+
-      '<div class="det"><dl><dt>Что изменилось</dt><dd>'+esc(i.d)+'</dd><dt>Польза для заказчика</dt><dd>'+esc(i.b)+'<span class="ai">ИИ</span></dd>'+(i.m?'<dt>Метрика</dt><dd>'+esc(i.m)+'</dd>':'')+(i.v?'<dt>Появилось в версии</dt><dd>'+esc(i.v)+'</dd>':'')+(i.chk?'<dt style="color:var(--warn)">Что проверить</dt><dd>'+esc(i.chk)+'<div class="acts"><button class="btn out sm" type="button" data-ok>Подтвердить</button><button class="btn out sm" type="button" data-drop>Исключить из выгрузки</button></div></dd>':'')+'</dl></div></div>').join('')+'</details>';
-  }).join('');
-  groups.innerHTML=html||'<div class="empty">Ничего не найдено. Измените поиск или фильтр.</div>';
-  document.getElementById('shown').textContent=shown+' из '+items.length;
-}
-groups.addEventListener('click',e=>{
-  if(e.target.closest('[data-ok],[data-drop]')){const b=e.target.closest('button');const row=b.closest('.row');const t=row.querySelector('div').firstChild.textContent;const it=items.find(i=>i.t===t);if(it){if(b.hasAttribute('data-drop'))it.dropped=true;delete it.chk}refreshChk();drawGroups(true);return}
-  if(e.target.closest('.det'))return;
-  const r=e.target.closest('.row');if(r)r.classList.toggle('open')});
-groups.addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('.row');if(r)r.classList.toggle('open')}});
-function refreshChk(){const n=items.filter(i=>i.chk).length;callout.hidden=!n;if(n)callout.querySelector('b').textContent='Проверьте '+n+(n===1?' изменение':' изменения')}
-search.addEventListener('input',()=>drawGroups(true));
-fsig.addEventListener('change',()=>drawGroups(true));
-document.getElementById('expand').onclick=()=>groups.querySelectorAll('details').forEach(d=>d.open=true);
-document.getElementById('collapse').onclick=()=>groups.querySelectorAll('details').forEach(d=>d.open=false);
-document.addEventListener('click',e=>{if(e.target.id==='showchk'){fsig.value='chk';drawGroups(true);groups.scrollIntoView({behavior:'smooth',block:'start'})}});
-
-const RN='https://docs.visionlabs.ru/luna/v.5.159.0/lp-distribution/release-notes/';
-const fixes=[
- {v:'5.159.0',u:RN+'v51590/',c:'Licenses',t:'Запрос «get license» при ошибке возвращает код 422 вместо 500.'},
- {v:'5.159.0',u:RN+'v51590/',c:'Streams Retranslator',t:'Ретрансляции видеопотоков восстанавливаются после перезапуска сервиса.'},
- {v:'5.159.0',u:RN+'v51590/',c:'UI сервиса API',t:'В разделе «Поиск» исправлено отображение даты создания события.'},
- {v:'5.157.0',u:RN+'v51570/',c:'Events',t:'При пакетном создании обобщенных событий каждому событию присваивается свой account_id.'},
- {v:'5.157.0',u:RN+'v51570/',c:'Get service configuration',t:'Параметры с пустыми значениями выводятся в ответе.'},
- {v:'5.157.0',u:RN+'v51570/',c:'Мониторинг ClickHouse',t:'Средние значения и медленные запросы считаются по всем интервалам.'},
- {v:'5.157.0',u:RN+'v51570/',c:'Lambda',t:'При переполнении хранилища MinIO возвращается понятная ошибка 42023 вместо 11009.'},
- {v:'5.157.0',u:RN+'v51570/',c:'Lambda типа Agent',t:'Запускается медиасервер MediaMTX, работает Retransmission fallback.'},
- {v:'5.157.0',u:RN+'v51570/',c:'Update lambda',t:'Имя lambda сохраняется при обновлении базового образа.'},
-];
-const fv=[...new Set(fixes.map(f=>f.v))];
-document.getElementById('fixcnt').textContent=fixes.length+' · в примере два последних релиза';
-document.getElementById('fixes').innerHTML=fv.map((v,k)=>{const l=fixes.filter(f=>f.v===v);return '<details class="grp fix"'+(k===0?' open':'')+'><summary>Версия '+esc(v)+' <span class="cnt">'+l.length+'</span></summary>'+l.map(f=>'<div class="row"><div><span class="c">'+esc(f.c)+'.</span> '+esc(f.t)+'</div>'+docBtn(f.u,'В release notes')+'</div>').join('')+'</details>'}).join('');
-document.getElementById('upd').innerHTML=rp.map(i=>'<div class="row"><div>'+esc(i.t)+'<div class="d">'+esc(i.d)+'</div></div>'+docBtn(i.src,'В документации')+'</div>').join('');
-
-function drawDoc(){
-  const ok=items.filter(i=>!i.dropped);const keys=ok.filter(i=>i.s==='key');
-  document.getElementById('doc').innerHTML='<h4>Что нового в LUNA PLATFORM 5.159.0 по сравнению с 5.5.0</h4><div class="m">Предложение по обновлению · 27.11.2026</div>'+
-   '<h5>1. Ключевые изменения</h5>'+kcats.map(([c])=>{const l=keys.filter(i=>i.kc===c);return l.length?'<p style="margin:10px 0 2px;font-weight:500">'+esc(c)+'</p><ul>'+l.map(i=>'<li><b>'+esc(i.t)+'.</b> '+esc(i.b)+'</li>').join('')+'</ul>':''}).join('')+
-   '<h5>2. Компоненты</h5><ul>'+comps.filter(c=>c[1]!=='подтвердить').map(c=>'<li>'+esc(c[0])+': '+esc(c[1])+' → '+esc(c[2])+'</li>').join('')+'</ul>'+
-   '<h5>3. Изменения по областям</h5>'+areas.map((n,ai)=>{const l=ok.filter(i=>i.a===ai&&i.s!=='key');return l.length?'<p style="margin:10px 0 2px;font-weight:500">'+esc(n)+'</p><ul>'+l.map(i=>'<li>'+esc(i.t)+'</li>').join('')+'</ul>':''}).join('')+
-   '<h5>4. Исправленные ошибки</h5>'+fv.map(v=>'<p style="margin:10px 0 2px;font-weight:500">Версия '+esc(v)+'</p><ul>'+fixes.filter(f=>f.v===v).map(f=>'<li>'+esc(f.c)+'. '+esc(f.t)+'</li>').join('')+'</ul>').join('');
-}
-const vr=document.getElementById('view-reg'),ve=document.getElementById('view-exp');
-document.getElementById('prev').onclick=()=>{drawDoc();vr.hidden=true;ve.hidden=false};
-document.getElementById('back').onclick=()=>{vr.hidden=false;ve.hidden=true};
-
-document.querySelectorAll('.chips').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
-
-drawGroups(false);
-if(location.hash==='#export'){drawDoc();vr.hidden=true;ve.hidden=false}
-}
+const S={
+  two:{t:'Сравнение двух версий',d:'Отчет по версиям, выпущенным позже версии «с», вплоть до версии «до» включительно.',n:100,f:()=>`LP_${v1.value}-${v2.value}`},
+  period:{t:'Изменения за период',d:'Отчет по версиям, выпущенным за выбранный период.',n:14,f:()=>`LP_${d1.value}_${d2.value}`},
+  one:{t:'Изменения в версии',d:'Отчет по изменениям одной версии.',n:1,f:()=>`LP_${v0.value}`}
+};
+const H={'Масштабные':'Значимые изменения, компоненты и изменения по областям, без исправленных ошибок.','Только UI':'Только изменения UI.','С исправлениями':'Как «Масштабные» и исправленные ошибки.','Всё':'Все изменения, включая внутренние.'};
+let cur='two',timer;
+const $=id=>document.getElementById(id);
+function chips(box,cb){box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb&&cb(b.textContent)})}
+chips($('set'),t=>$('sethint').textContent=H[t]);chips($('fmt'));
+$('sethint').textContent=H['Масштабные'];
+function reset(){clearInterval(timer);$('prog').style.display='none';$('done').style.display='none';$('go').disabled=false}
+function open(s){cur=s;$('ftitle').textContent=S[s].t;$('fdesc').textContent=S[s].d;document.querySelectorAll('[data-for]').forEach(el=>el.hidden=el.dataset.for!==s);$('home').hidden=true;$('form').hidden=false;reset();scrollTo(0,0)}
+document.querySelectorAll('.sc').forEach(b=>b.onclick=()=>open(b.dataset.s));
+$('back').onclick=()=>{reset();$('form').hidden=true;$('home').hidden=false};
+const setName=()=>[...$('set').children].find(b=>b.getAttribute('aria-pressed')==='true').textContent;
+const fmt=()=>[...$('fmt').children].find(b=>b.getAttribute('aria-pressed')==='true').textContent;
+function finish(){$('prog').style.display='none';$('done').style.display='flex';$('go').disabled=false;
+  $('fname').textContent=`Отчет сформирован: ${S[cur].f()}_${setName().replace(/ /g,'_')}.${fmt()}`;
+  $('dmeta').textContent=`Файл скачан · обработано версий: ${S[cur].n} · изменений с пометкой «Требует проверки»: 3`}
+$('go').onclick=()=>{reset();$('go').disabled=true;$('prog').style.display='grid';let k=0;const n=S[cur].n;
+  timer=setInterval(()=>{k=Math.min(n,k+Math.max(1,Math.round(n/12)));$('bar').style.width=(k/n*100)+'%';$('ptxt').textContent=`Формирование Отчета: обработано версий ${k} из ${n}`;if(k>=n){clearInterval(timer);setTimeout(finish,300)}},120)};
+$('again').onclick=finish;
+if(location.hash==='#form')open('two');
 </script>
 </body>
 </html>
